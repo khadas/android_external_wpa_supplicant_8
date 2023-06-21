@@ -79,6 +79,7 @@ cc_defaults {
         "libnl",
         "libssl",
         "libutils",
+	"librkwifi-ctrl",
     ],
     relative_install_path: "hw",
     soc_specific: true,
