@@ -435,6 +435,7 @@ std::string CreateHostapdConfig(
 
 	std::string channel_config_as_string;
 	bool isFirst = true;
+	int op_class;
 	if (channelParams.enableAcs) {
 		std::string freqList_as_string;
 		for (const auto &range :
@@ -458,7 +459,7 @@ std::string CreateHostapdConfig(
 			channelParams.acsShouldExcludeDfs,
 			freqList_as_string.c_str());
 	} else {
-		int op_class = getOpClassForChannel(
+		op_class = getOpClassForChannel(
 			channelParams.channel,
 			band,
 			iface_params.hwModeParams.enable80211N,
@@ -569,9 +570,21 @@ std::string CreateHostapdConfig(
 	default:
 		if (!is_2Ghz_band_only && !is_60Ghz_used) {
 			if (iface_params.hwModeParams.enable80211AC) {
-				ht_cap_vht_oper_he_oper_chwidth_as_string =
-					"ht_capab=[HT40+]\n"
-					"vht_oper_chwidth=1\n";
+				switch(op_class) {
+				case 117:
+				case 120:
+				case 123:
+				case 127:
+					ht_cap_vht_oper_he_oper_chwidth_as_string =
+						"ht_capab=[HT40-]\n"
+						"vht_oper_chwidth=1\n";
+					break;
+				default:
+					ht_cap_vht_oper_he_oper_chwidth_as_string =
+						"ht_capab=[HT40+]\n"
+						"vht_oper_chwidth=1\n";
+					break;
+				}
 			}
 #ifdef CONFIG_IEEE80211AX
 			if (iface_params.hwModeParams.enable80211AX) {
