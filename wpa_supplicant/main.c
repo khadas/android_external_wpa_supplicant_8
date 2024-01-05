@@ -417,6 +417,7 @@ out:
 #define SPRDWL_MODULE_NAME "[sprdwl]"
 #define AIC8800_MODULE_NAME "[aic8800]"
 #define BES2600_MODULE_NAME "[bes2600]"
+#define SKW_MODULE_NAME "[seekwave]"
 
 int read_wpa_param_config(char *module_name, char *file_path) {
 	char *wpa_param[50] = {0};
@@ -501,6 +502,9 @@ int main(int argc, char *argv[])
 			ret = read_wpa_param_config(AIC8800_MODULE_NAME,argv[1]);
 		} else if (0 == strncmp(wifi_type, "BES2600", 6)) {
 			ret = read_wpa_param_config(BES2600_MODULE_NAME,argv[1]);
+		} else if (0 == strncmp(wifi_type, "SKW", 3)) {
+			wpa_printf(MSG_INFO,"Start skw_wpa_supplicant\n");
+			ret = read_wpa_param_config(SKW_MODULE_NAME, argv[1]);
 		} else {
 			wpa_printf(MSG_INFO,"Start wpa_supplicant\n");
 			sprintf(module_type,"[%s]",wifi_type);
