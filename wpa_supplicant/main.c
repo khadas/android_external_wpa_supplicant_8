@@ -483,7 +483,7 @@ int main(int argc, char *argv[])
 		if (0 == strncmp(wifi_type, "RTL", 3)) {
 			wpa_printf(MSG_INFO,"Start rtl_wpa_supplicant\n");
 			ret = read_wpa_param_config(REALTEK_MODULE_NAME,argv[1]);
-		} else if (0 == strncmp(wifi_type, "AP", 2)) {
+		} else if (0 == strncmp(wifi_type, "AP", 2) || 0 == strncmp(wifi_type, "CYW", 3)) {
 			wpa_printf(MSG_INFO,"Start bcm_wpa_supplicant\n");
 			ret = read_wpa_param_config(BROADCOM_MODULE_NAME,argv[1]);
 		} else if (0 == strncmp(wifi_type, "SSV", 3) ||
